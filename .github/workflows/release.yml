@@ -22,9 +22,12 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
           registry-url: https://registry.npmjs.org
+
+      # OIDC trusted publishing needs npm >=11.5.1; Node 22 bundles npm 10.
+      - run: npm install -g npm@^11.5.1
 
       - run: pnpm install --frozen-lockfile
 
@@ -34,6 +37,5 @@ jobs:
 
       # npm publish (not pnpm) — keeps --provenance support and skips pnpm's
       # branch/clean checks, which fail on the detached HEAD of a tag checkout.
+      # Auth is npm trusted publishing (OIDC via id-token: write) — no NPM_TOKEN.
       - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
