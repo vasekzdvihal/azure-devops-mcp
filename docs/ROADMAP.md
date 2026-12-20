@@ -418,6 +418,14 @@ Released as v0.4.0.
 
 ---
 
+## ✅ v0.15.1 — npm trusted publishing
+
+**Status:** shipped 2026-12-20 in v0.15.1. No code changes.
+
+`release.yml` publishes to npm with trusted publishing (OIDC) instead of the long-lived `NPM_TOKEN` secret, which is deleted. The release job runs on Node 22, the same as CI, and upgrades npm to >=11.5.1, which OIDC publishing needs. This release also validates the npmjs Trusted Publisher setup.
+
+---
+
 ## Out of scope (and likely to stay that way)
 
 - **Wiki, artifacts, test plans, dashboards, packaging, audit, security scanning, repo settings.** Each could be its own phase, but each is a niche compared to the PR/pipeline/release/work-item core. We'd add them only if a specific colleague asks for one.
